@@ -62,3 +62,13 @@ body {
     background-color: transparent;
     outline: none;
 }
+
+#resetBtn {
+    font-size: 1rem;
+    padding: 1rem;
+    border: 0.3rem solid white;
+    color: white;
+    background-color: transparent;
+    filter: drop-shadow(0 0 5px white);
+    cursor: pointer;
+}

@@ -2,6 +2,7 @@
 const LINKLOCALNAME = "local_link";
 const flowBtn = document.getElementById("appFirst");
 const dataIn = document.getElementById("dataInput");
+const resetBtn = document.getElementById("resetBtn");
 let beginPercent = 0.00;
 let isOnFlow = false;
 let isDoneLoad = false;
@@ -80,9 +81,9 @@ let loadingInterval = setInterval(() => {
         dataIn.style.display = 'flex';
         let option;
         if (isDoneLoad && isIndexLinkValid(index_num+1)) index_num++;
-        else if (isDoneLoad) option = confirm("Agree to go back to the beginning of the list or Disagree to create a new link.");
+        else if (isDoneLoad) {
+            option = confirm("Agree to go back to the beginning of the list or Disagree to create a new link.");
 
-        if (isDoneLoad && !isIndexLinkValid(index_num+1)) {
             if (option) {
                 index_num = 0;
             } else {
@@ -115,6 +116,14 @@ dataIn.addEventListener('input', () => {
     modifyLinkList(index_num, dataIn.value);
     localStorage.setItem(LINKLOCALNAME, JSON.stringify(linked_data[0]));
 });
+resetBtn.addEventListener('click', () => {
+    let getlink = localStorage.getItem(LINKLOCALNAME);
+
+    if (getlink != "") {
+        localStorage.setItem(LINKLOCALNAME, "");
+        window.location.reload();
+    }
+});
 // For mobile:
 flowBtn.addEventListener('touchstart', () => {
     isOnFlow = true;
@@ -127,11 +136,15 @@ flowBtn.addEventListener('touchend', () => {
 //Init hehe
 dataIn.style.display = 'none';
 dataIn.value = "";
-get_storage = JSON.parse(localStorage.getItem(LINKLOCALNAME));
+get_storage = localStorage.getItem(LINKLOCALNAME);
 
-if (get_storage == null) {
+resetBtn.style.display = 'none';
+if (get_storage == null || get_storage == "") {
     linked_data[0] = new link_list("Initial value for the link list!", null);
     localStorage.setItem(LINKLOCALNAME, JSON.stringify(linked_data[0]));
+    resetBtn.style.display = 'none';
 } else {
-    linked_data[0] = get_storage;
+    linked_data[0] = JSON.parse(get_storage);
+    resetBtn.style.display = 'block';
+    console.log(linked_data[0]);
 }
